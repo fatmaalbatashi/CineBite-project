@@ -1,0 +1,579 @@
+
+body {
+    background: #040506;
+    color: white;
+}
+
+.login-page, .registration-page {
+    background: #040506;
+    min-height: 100vh;
+}
+
+.login-box, .registration-box {
+    max-width: 380px;
+    margin: auto;
+    padding: 32px 22px;
+    color: white;
+}
+
+.login-box h2, .registration-box h2 {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.login-box .form-control,
+.registration-box .form-control {
+    background: #040506;
+    color: white;
+    border: 1px solid #3b454f;
+    height: 43px;
+}
+
+.login-box .form-control::placeholder,
+.registration-box .form-control::placeholder {
+    color: #c6c6c6;
+}
+
+.login-box .btn-primary,
+.registration-box .btn-primary {
+    background: #045cf0;
+    height: 54px;
+    border: 0;
+}
+
+.login-box a, .registration-box a {
+    color: #045cf0;
+}
+
+.home-page {
+    width: 100%;
+    height: 100vh;
+    background-color: black;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    border-radius: 0;
+}
+
+.home-logout {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background-color: red !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 8px 16px !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+}
+
+.book-tickets {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 500px;
+    background-color: #075bea !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 14px !important;
+    font-size: 20px !important;
+    font-weight: bold !important;
+    box-shadow: 0 40px 40px rgba(0, 0, 0, 0.7);
+}
+
+.movies-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #050607;
+    color: white;
+    padding-bottom: 90px;
+}
+
+.movies-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.movies-logout {
+    background-color: red !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 8px 16px !important;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.home-icon {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.movies-heading {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.movies-container {
+    padding: 0 35px !important;
+}
+
+.movie-card {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    max-width: 280px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.available-movie-poster {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.movie-card h4 {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.movie-card p,
+.movie-details {
+    font-size: 16px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.movie-rating {
+    color: #ff111a;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.movies-navbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    background-color: #17171b;
+    border-top: 1px solid #38383e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 5px 15px;
+    z-index: 1000;
+}
+
+.movies-navbar .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    max-width: 130px;
+    min-width: 0;
+    height: 60px;
+    gap: 5px;
+    padding: 5px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.movies-navbar .nav-item svg {
+    font-size: 25px;
+}
+
+.movies-navbar .nav-active {
+    background-color: #351719;
+    color: #ff4055;
+    font-weight: bold;
+}
+
+.genre-rating-fields {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    width: 100%;
+}
+
+.genre-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.rating-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.genre-rating-fields label {
+    padding-top: 8px;
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+
+    .movies-container {
+        padding: 0 18px !important;
+    }
+
+    .movies-header {
+        padding: 15px 18px;
+    }
+
+    .movie-card h4 {
+        font-size: 17px;
+    }
+
+    .movie-card p,
+    .movie-details {
+        font-size: 14px;
+    }
+
+    .movie-rating {
+        font-size: 20px;
+    }
+
+    .movies-navbar {
+        gap: 5px;
+        padding: 5px;
+    }
+
+    .movies-navbar .nav-item {
+        font-size: 13px;
+    }
+
+    .genre-rating-fields {
+        flex-direction: column;
+    }
+
+    .genre-field,
+    .rating-field {
+        width: 100%;
+    }
+}
+
+.booking-box {
+    max-width: 550px;
+    margin: auto;
+    padding: 20px;
+    color: white;
+}
+
+.booking-poster {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.booking-box .form-control {
+    background-color: #040506;
+    color: white;
+    border: 1px solid #3b454f;
+}
+
+.booking-box .btn-primary {
+    background-color: #045cf0;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.location-box {
+    max-width: 550px;
+    margin: auto;
+    padding: 20px;
+    color: white;
+}
+
+.location-box h2 {
+    color: white;
+    font-weight: bold;
+}
+
+.location-map {
+    width: 100%;
+    height: 350px;
+    border: none;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.location-info {
+    border-bottom: 1px solid #38383e;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.location-info p {
+    color: #a0a0a0;
+}
+
+.location-box .btn-danger {
+    background-color: #ff111a;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.location-box .btn-primary {
+    background-color: #045cf0;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.bookings-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 20px;
+    color: white;
+}
+
+.bookings-box h2 {
+    color: white;
+    font-weight: bold;
+}
+
+.booking-card {
+    background-color: #17171b;
+    border: 1px solid #38383e;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.booking-card h4 {
+    font-weight: bold;
+    color: white;
+}
+
+.booking-card p {
+    color: #c6c6c6;
+    margin-bottom: 8px;
+}
+
+.booking-card .btn-primary {
+    background-color: #045cf0;
+    border: none;
+}
+
+.booking-card .btn-danger {
+    background-color: #ff111a;
+    border: none;
+}
+
+.bookings-modal .modal-content {
+    background-color: #17171b;
+    color: white;
+}
+
+.bookings-modal .form-control {
+    background-color: #040506;
+    color: white;
+    border: 1px solid #3b454f;
+}
+
+.bookings-modal .btn-close {
+    filter: invert(1);
+}
+
+.about-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 20px;
+    color: white;
+}
+
+.about-box h2 {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.about-box h4 {
+    color: white;
+    font-weight: bold;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.about-box h5 {
+    color: #ff4055;
+    font-weight: bold;
+}
+
+.about-box p,
+.about-box li {
+    color: #c6c6c6;
+    margin-bottom: 10px;
+}
+
+.confirmation-modal .modal-content {
+    background-color: #050607;
+    color: white;
+    border: 1px solid #38383e;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.confirmation-icon {
+    color: #06c755;
+    font-size: 80px;
+    margin: 20px 0;
+}
+
+.confirmation-modal .btn-primary {
+    background-color: #045cf0;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.profile-box .password-update {
+    background-color: #ff111a;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.profile-box .form-control::placeholder {
+    color: #a0a0a0;
+}
+
+.confirmation-modal .refreshment-skip {
+    background-color: #050607;
+    color: white;
+    border: 1px solid #3b454f;
+    padding: 12px;
+    font-weight: bold;
+}
+
+/* Profile Page Design */
+
+.profile-box {
+    width: 100%;
+    max-width: 450px;
+    margin: 30px auto 90px;
+    padding: 20px;
+    box-sizing: border-box;
+    color: white;
+}
+
+.profile-box h2 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.profile-box p {
+    color: #999999;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.profile-box label {
+    color: #cccccc;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.profile-box .form-control {
+    background-color: #17171b;
+    color: white;
+    border: 1px solid #29292e;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 45px;
+}
+
+.profile-box .form-control:focus {
+    background-color: #17171b;
+    color: white;
+    border-color: #065bea;
+    box-shadow: none;
+}
+
+.profile-box .form-control::placeholder {
+    color: #999999;
+}
+
+.profile-box .btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.profile-box .btn-primary {
+    background-color: #065bea;
+    border: none;
+    color: white;
+}
+
+.profile-box .btn-secondary {
+    background-color: #17171b;
+    border: none;
+    color: white;
+}
+
+.profile-box .btn-secondary:hover {
+    background-color: #29292e;
+}
+
+/* Refreshments Icons */
+
+.refreshment-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    width: 50px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+/* Refreshment Details Popup */
+
+.refreshment-popup-icon {
+    font-size: 85px;
+    line-height: 1.3;
+    margin: 10px 0 20px;
+}
+
+/* Home Page Button Position */
+
+.home-page .book-tickets {
+    bottom: 100px;
+}
