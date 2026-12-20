@@ -17,6 +17,7 @@ import About from "./components/About";
 import ChangePassword from "./components/ChangePassword";
 import Refreshments from "./components/Refreshments";
 import Cart from "./components/Cart";
+import AddCinema from './components/AddCinema';
 
 function App(){
     return(
@@ -37,6 +38,7 @@ function App(){
                 <Route path="/change-password" element={<ChangePassword/>}/>
                 <Route path="/refreshments" element={<Refreshments/>}/>
                 <Route path="/cart" element={<Cart/>}/>
+                <Route path="/admin/add-cinema" element={<AddCinema/>}/>
 
             </Routes>
         </BrowserRouter>
