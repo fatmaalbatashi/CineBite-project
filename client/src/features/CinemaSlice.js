@@ -1,9 +1,9 @@
 import {createSlice,createAsyncThunk} from '@reduxjs/toolkit';
-import axios from 'axios';
+import axios from '../api';
 
 export const getCinemas=createAsyncThunk("cinema/getCinemas",async(_,{rejectWithValue})=>{
     try{
-        const response=await axios.get("http://localhost:3003/cinemas");
+        const response=await axios.get("/cinemas");
         return response.data;
     }
     catch(error){
@@ -13,7 +13,7 @@ export const getCinemas=createAsyncThunk("cinema/getCinemas",async(_,{rejectWith
 
 export const addCinema=createAsyncThunk("cinema/addCinema",async(cdata,{rejectWithValue})=>{
     try{
-        const response=await axios.post("http://localhost:3003/addCinema",cdata);
+        const response=await axios.post("/addCinema",cdata);
         return response.data;
     }
     catch(error){
@@ -23,7 +23,7 @@ export const addCinema=createAsyncThunk("cinema/addCinema",async(cdata,{rejectWi
 
 export const updateCinema=createAsyncThunk("cinema/updateCinema",async(cdata,{rejectWithValue})=>{
     try{
-        const response=await axios.put("http://localhost:3003/updateCinema",cdata);
+        const response=await axios.put("/updateCinema",cdata);
         return response.data;
     }
     catch(error){
@@ -33,7 +33,7 @@ export const updateCinema=createAsyncThunk("cinema/updateCinema",async(cdata,{re
 
 export const deleteCinema=createAsyncThunk("cinema/deleteCinema",async(cid,{rejectWithValue})=>{
     try{
-        const response=await axios.delete(`http://localhost:3003/deleteCinema/${cid}`);
+        const response=await axios.delete(`/deleteCinema/${cid}`);
         return response.data;
     }
     catch(error){
