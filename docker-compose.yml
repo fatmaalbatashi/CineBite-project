@@ -1,0 +1,18 @@
+services:
+  server:
+    build: ./server
+    container_name: cinebite-server
+    restart: unless-stopped
+    env_file:
+      - ./server/.env
+    ports:
+      - "3003:3003"
+
+  client:
+    build: ./client
+    container_name: cinebite-client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "3008:80"
