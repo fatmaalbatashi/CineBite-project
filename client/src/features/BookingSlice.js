@@ -1,9 +1,9 @@
 import {createSlice,createAsyncThunk} from '@reduxjs/toolkit';
-import axios from 'axios';
+import axios from '../api';
 
 export const addBooking=createAsyncThunk("booking/addBooking",async(bdata,{rejectWithValue})=>{
     try{
-        const response=await axios.post("http://localhost:3003/addBooking",bdata);
+        const response=await axios.post("/addBooking",bdata);
         return response.data;
     }
     catch(error){
@@ -13,7 +13,7 @@ export const addBooking=createAsyncThunk("booking/addBooking",async(bdata,{rejec
 
 export const getBookings=createAsyncThunk("booking/getBookings",async(email,{rejectWithValue})=>{
     try{
-        const response=await axios.get(`http://localhost:3003/getBookings/${email}`);
+        const response=await axios.get(`/getBookings/${email}`);
         return response.data;
     }
     catch(error){
@@ -23,7 +23,7 @@ export const getBookings=createAsyncThunk("booking/getBookings",async(email,{rej
 
 export const updateBooking=createAsyncThunk("booking/updateBooking",async(bdata,{rejectWithValue})=>{
     try{
-        const response=await axios.put("http://localhost:3003/updateBooking",bdata);
+        const response=await axios.put("/updateBooking",bdata);
         return response.data;
     }
     catch(error){
@@ -33,7 +33,7 @@ export const updateBooking=createAsyncThunk("booking/updateBooking",async(bdata,
 
 export const deleteBooking=createAsyncThunk("booking/deleteBooking",async(bid,{rejectWithValue})=>{
     try{
-        const response=await axios.delete(`http://localhost:3003/deleteBooking/${bid}`);
+        const response=await axios.delete(`/deleteBooking/${bid}`);
         return response.data;
     }
     catch(error){
@@ -43,7 +43,7 @@ export const deleteBooking=createAsyncThunk("booking/deleteBooking",async(bid,{r
 
 export const getRefreshments=createAsyncThunk("booking/getRefreshments",async(_,{rejectWithValue})=>{
     try{
-        const response=await axios.get("http://localhost:3003/refreshments");
+        const response=await axios.get("/refreshments");
         return response.data;
     }
     catch(error){

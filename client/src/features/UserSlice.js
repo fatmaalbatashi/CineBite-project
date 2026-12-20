@@ -1,9 +1,9 @@
 import {createSlice,createAsyncThunk} from '@reduxjs/toolkit';
-import axios from 'axios';
+import axios from "../api";
 
 export const login=createAsyncThunk("user/login",async(udata,{rejectWithValue})=>{
     try{
-        const response=await axios.post("http://localhost:3003/login",udata);
+        const response=await axios.post("/login",udata);
         if(response.data.user)
             return response.data;
         else
@@ -16,7 +16,7 @@ export const login=createAsyncThunk("user/login",async(udata,{rejectWithValue})=
 
 export const register=createAsyncThunk("user/register",async(udata,{rejectWithValue})=>{
     try{
-        const response=await axios.post("http://localhost:3003/register",udata);
+        const response=await axios.post("/register",udata);
         if(response.data)
             return response.data;
         else
@@ -29,7 +29,7 @@ export const register=createAsyncThunk("user/register",async(udata,{rejectWithVa
 
 export const getUsers=createAsyncThunk("user/getUsers",async(_,{rejectWithValue})=>{
     try{
-        const response=await axios.get("http://localhost:3003/users");
+        const response=await axios.get("/users");
         return response.data;
     }
     catch(error){
@@ -39,7 +39,7 @@ export const getUsers=createAsyncThunk("user/getUsers",async(_,{rejectWithValue}
 
 export const updateProfile=createAsyncThunk("user/updateProfile",async(udata,{rejectWithValue})=>{
     try{
-        const response=await axios.put("http://localhost:3003/updateProfile",udata);
+        const response=await axios.put("/updateProfile",udata);
         return response.data;
     }
     catch(error){
@@ -49,7 +49,7 @@ export const updateProfile=createAsyncThunk("user/updateProfile",async(udata,{re
 
 export const changePassword=createAsyncThunk("user/changePassword",async(udata,{rejectWithValue})=>{
     try{
-        const response=await axios.put("http://localhost:3003/changePassword",udata);
+        const response=await axios.put("/changePassword",udata);
         return response.data;
     }
     catch(error){
