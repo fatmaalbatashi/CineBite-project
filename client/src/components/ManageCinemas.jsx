@@ -1,8 +1,9 @@
 import {useEffect,useState} from "react";
 import {useSelector,useDispatch} from "react-redux";
 import {Formik,Form,Field} from "formik";
+import {Link} from "react-router-dom";
 import {Button,Table,Modal,ModalHeader,ModalBody,ModalFooter,FormGroup,Label,Alert} from "reactstrap";
-import {getCinemas,addCinema,updateCinema,deleteCinema} from "../features/CinemaSlice";
+import {getCinemas,updateCinema,deleteCinema} from "../features/CinemaSlice";
 
 const ManageCinemas=()=>{
 
@@ -23,19 +24,6 @@ const ManageCinemas=()=>{
         setModal(!modal);
     }
 
-    const handleAdd=()=>{
-        setCinema({
-            _id:"",
-            name:"",
-            city:"",
-            lat:"",
-            lng:"",
-            isActive:true
-        });
-
-        setModal(true);
-    }
-
     const handleEdit=(c)=>{
         setCinema(c);
         setModal(true);
@@ -43,17 +31,9 @@ const ManageCinemas=()=>{
 
     const handleSave=async(values)=>{
 
-        let result;
+        const result=await dispatch(updateCinema(values));
 
-        if(values._id){
-            result=await dispatch(updateCinema(values));
-        }
-        else{
-            result=await dispatch(addCinema(values));
-        }
-
-        if(addCinema.fulfilled.match(result) ||
-           updateCinema.fulfilled.match(result)){
+        if(updateCinema.fulfilled.match(result)){
             toggle();
         }
         else{
@@ -71,13 +51,9 @@ const ManageCinemas=()=>{
 
             <h2>Manage Cinemas</h2>
 
-            <Button
-                color="primary"
-                className="my-3"
-                onClick={handleAdd}
-            >
+            <Link to="/admin/add-cinema" className="btn btn-primary my-3">
                 + Add Cinema
-            </Button>
+            </Link>
 
             {isError&&<Alert color="danger">{message}</Alert>}
 
@@ -135,7 +111,7 @@ const ManageCinemas=()=>{
             <Modal isOpen={modal} toggle={toggle}>
 
                 <ModalHeader toggle={toggle}>
-                    {cinema._id?"Edit Cinema":"Add Cinema"}
+                    Edit Cinema
                 </ModalHeader>
 
                 <Formik
@@ -160,12 +136,14 @@ const ManageCinemas=()=>{
 
                             <FormGroup>
                                 <Label>Latitude</Label>
-                                <Field name="lat" type="number" step="any" min="-90" max="90" className="form-control" required/>
+                                <Field name="lat" type="number" step="any"
+                                    min="-90" max="90" className="form-control" required/>
                             </FormGroup>
 
                             <FormGroup>
                                 <Label>Longitude</Label>
-                                <Field name="lng" type="number" step="any" min="-180" max="180" className="form-control" required/>
+                                <Field name="lng" type="number" step="any"
+                                    min="-180" max="180" className="form-control" required/>
                             </FormGroup>
 
                             <FormGroup>
